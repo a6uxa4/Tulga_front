@@ -36,7 +36,7 @@ export function Gallery({ images, title }: { images: string[]; title: string }) 
         <AnimatePresence mode="wait">
           <motion.div key={current} className="absolute inset-0" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.22 }}>
             {current ? (
-              <Image src={resolveMedia(current)} alt={title} fill sizes="(max-width: 1024px) 100vw, 60vw" priority className="object-cover" />
+              <Image src={resolveMedia(current)} alt={title} fill sizes="(max-width: 1024px) 100vw, 60vw" priority unoptimized={resolveMedia(current).startsWith('/uploads/')} className="object-cover" />
             ) : (
               <div className="h-full w-full bg-paper-deep" />
             )}
@@ -47,7 +47,7 @@ export function Gallery({ images, title }: { images: string[]; title: string }) 
         <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
           {photos.map((photo, photoIndex) => (
             <button key={`${photo}-${photoIndex}`} type="button" onClick={() => setIndex(photoIndex)} aria-label={`Фото ${photoIndex + 1}`} className={`relative h-16 w-20 shrink-0 overflow-hidden rounded-lg border ${photoIndex === index ? 'border-ink' : 'border-line'}`}>
-              {photo ? <Image src={resolveMedia(photo)} alt="" fill sizes="80px" className="object-cover" /> : null}
+              {photo ? <Image src={resolveMedia(photo)} alt="" fill sizes="80px" unoptimized={resolveMedia(photo).startsWith('/uploads/')} className="object-cover" /> : null}
             </button>
           ))}
         </div>
@@ -67,7 +67,7 @@ export function Gallery({ images, title }: { images: string[]; title: string }) 
             ) : null}
             <button type="button" onClick={() => setZoom((value) => !value)} className="overflow-auto" aria-label={zoom ? 'Уменьшить' : 'Увеличить'}>
               {current ? (
-                <Image src={resolveMedia(current)} alt={title} width={1600} height={1200} className={`h-auto max-h-[78vh] w-auto max-w-[min(100%,1100px)] object-contain transition duration-300 ${zoom ? 'scale-150 cursor-zoom-out' : 'cursor-zoom-in'}`} />
+                <Image src={resolveMedia(current)} alt={title} width={1600} height={1200} unoptimized={resolveMedia(current).startsWith('/uploads/')} className={`h-auto max-h-[78vh] w-auto max-w-[min(100%,1100px)] object-contain transition duration-300 ${zoom ? 'scale-150 cursor-zoom-out' : 'cursor-zoom-in'}`} />
               ) : null}
             </button>
             {photos.length > 1 ? (

@@ -1,8 +1,7 @@
 export function resolveMedia(src: string): string {
   if (!src) return '';
-  if (src.startsWith('http://') || src.startsWith('https://')) return src;
-  const base = process.env.NEXT_PUBLIC_ASSET_URL || 'http://127.0.0.1:4000';
-  return `${base}${src.startsWith('/') ? src : `/${src}`}`;
+  if (src.startsWith('http://') || src.startsWith('https://') || src.startsWith('/')) return src;
+  return `/${src}`;
 }
 
 export function videoEmbed(url: string): { kind: 'youtube' | 'vimeo' | 'file' | 'link'; src: string } | null {

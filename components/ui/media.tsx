@@ -22,13 +22,15 @@ export function Media({
   if (!src || failed) {
     return <div className={cn('h-full w-full bg-paper-deep', className)} role="img" aria-label={alt} />;
   }
+  const resolved = resolveMedia(src);
   return (
     <Image
-      src={resolveMedia(src)}
+      src={resolved}
       alt={alt}
       fill
       sizes={sizes}
       priority={priority}
+      unoptimized={resolved.startsWith('/uploads/')}
       className={cn('object-cover', className)}
       onError={() => setFailed(true)}
     />
